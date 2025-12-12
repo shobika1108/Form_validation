@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Validation Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            padding: 50px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: royalblue;
+            color: white;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Validation Form</h2>
+
+        <form id="myForm" onsubmit="return validateForm()">
+
+            <label>Full Name</label>
+            <input type="text" id="fullname">
+            <div class="error" id="nameError"></div>
+
+            <label>Email</label>
+            <input type="email" id="email">
+            <div class="error" id="emailError"></div>
+
+            <label>Phone Number</label>
+            <input type="text" id="phone">
+            <div class="error" id="phoneError"></div>
+
+            <label>Password</label>
+            <input type="password" id="password">
+            <div class="error" id="passError"></div>
+
+            <label>Confirm Password</label>
+            <input type="password" id="cpassword">
+            <div class="error" id="cpassError"></div>
+
+            <label>Gender</label>
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <div class="error" id="genderError"></div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+
+    <script>
+
+        function validateForm() {
+            let fullName = document.getElementById("fullname").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let cpassword = document.getElementById("cpassword").value.trim();
+            let gender = document.querySelector("input[name='gender']:checked");
+
+            // Error fields
+            let nameError = document.getElementById("nameError");
+            let emailError = document.getElementById("emailError");
+            let phoneError = document.getElementById("phoneError");
+            let passError = document.getElementById("passError");
+            let cpassError = document.getElementById("cpassError");
+            let genderError = document.getElementById("genderError");
+
+            // Clear previous errors
+            nameError.innerHTML = "";
+            emailError.innerHTML = "";
+            phoneError.innerHTML = "";
+            passError.innerHTML = "";
+            cpassError.innerHTML = "";
+            genderError.innerHTML = "";
+
+            let isValid = true;
+
+            // Name validation
+            if (fullName === "") {
+                nameError.innerHTML = "Full Name is required";
+                isValid = false;
+            }
+
+            // Email validation
+            if (email === "") {
+                emailError.innerHTML = "Email is required";
+                isValid = false;
+            } else if (!email.includes("@")) {
+                emailError.innerHTML = "Enter a valid email";
+                isValid = false;
+            }
+
+            // Phone validation
+            if (phone.length !== 10 || isNaN(phone)) {
+                phoneError.innerHTML = "Phone must be 10 digits";
+                isValid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                passError.innerHTML = "Password must be at least 6 characters";
+                isValid = false;
+            }
+
+            // Confirm Password validation
+            if (password !== cpassword) {
+                cpassError.innerHTML = "Passwords do not match";
+                isValid = false;
+            }
+
+            // Gender validation
+            if (!gender) {
+                genderError.innerHTML = "Please select your gender";
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert("Form Submitted Successfully!");
+            }
+
+            return isValid;
+        }
+    </script>
+
+</body>
+
+</html>
